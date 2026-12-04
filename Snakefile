@@ -89,7 +89,7 @@ rule timestamp_backup:
 #          --link-dest "{params.latest_link}" \
 #          "{params.sourceDir}/" \
 #          "{output.outdir}"
-        
+        setfacl -R -m g:hpcusers:rX "{output.outdir}"       
         rm -f "{params.latest_link}"
         ln -s "{output.outdir}" "{params.latest_link}" 
         """
